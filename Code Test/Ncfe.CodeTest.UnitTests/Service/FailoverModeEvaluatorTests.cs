@@ -65,20 +65,6 @@ namespace Ncfe.CodeTest.UnitTests.Service
 
             Assert.True(CreateSut().IsFailoverModeActive());
         }
-        
-        [Fact]
-        public void Debug_values()
-        {
-            var entries = Entries(101, Now.AddMinutes(-1));
-            _repo.Setup(r => r.GetFailOverEntries()).Returns(entries);
-
-            var cutoff = _time.GetLocalNow().DateTime - _settings.FailureWindow;
-
-            Assert.True(_settings.IsFailoverModeEnabled, "settings disabled");
-            Assert.Equal(100, _settings.FailedRequestThreshold);
-            Assert.True(entries[0].DateTime > cutoff, $"entry {entries[0].DateTime:O} vs cutoff {cutoff:O}");
-            Assert.True(CreateSut().IsFailoverModeActive());
-        }
 
         [Fact]
         public void Failures_equal_to_threshold_is_not_active()
